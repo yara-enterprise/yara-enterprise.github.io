@@ -331,7 +331,7 @@
             Share your inquiry on Telegram or by email so the Yara Enterprise team can review your request and share proposed engagement terms where applicable.
           </p>
           <div class="mt-6 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-slate-300">
-            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800">t.me/Yara_Advisory</span>
+            <a href="https://t.me/Yara_Advisory" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-amber-400 transition">t.me/Yara_Advisory</a>
             <a href="mailto:yara.enterprise.dubai@gmail.com" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:text-amber-400 transition break-all">yara.enterprise.dubai@gmail.com</a>
           </div>
         </div>
@@ -374,6 +374,21 @@
       <span class="mt-2 sm:mt-0">Online Advisory Service</span>
     </div>
   </footer>
+
+  <script>
+    // Email links: phones open the mail app; on computers open Gmail in a new tab
+    // (a plain mailto: link does nothing on computers that have no mail app set up).
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        if (!isPhone) {
+          event.preventDefault();
+          var address = link.getAttribute('href').replace('mailto:', '').split('?')[0];
+          window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address), '_blank', 'noopener');
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
